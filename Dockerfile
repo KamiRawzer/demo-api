@@ -15,6 +15,10 @@ ENV NODE_ENV=production
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --chown=node:node package.json ./
 COPY --chown=node:node src/ ./src/
+# Surface d'attaque : npm/npx/corepack ne servent pas à l'exécution
+# (Trivy y signalait une CVE CRITICAL sur cross-spawn, dépendance embarquée de npm)
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 # D5 : utilisateur non-root fourni par l'image
 USER node
 # D6 : port documenté + healthcheck toutes les 30 s, timeout 3 s
