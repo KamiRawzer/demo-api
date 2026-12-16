@@ -8,6 +8,17 @@ jenkins:
         - id: admin
           password: ${JENKINS_ADMIN_PASSWORD}
   authorizationStrategy: loggedInUsersCanDoAnything
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          # dockerhub-creds : valeurs lues dans l'environnement (secrets Codespaces), jamais dans le dépôt
+          - usernamePassword:
+              scope: GLOBAL
+              id: dockerhub-creds
+              description: "Docker Hub (Username with password)"
+              username: "${DOCKERHUB_USER:-a-definir}"
+              password: "${DOCKERHUB_TOKEN:-a-definir}"
 unclassified:
   location:
     url: http://localhost:8080/
@@ -18,15 +29,13 @@ jobs:
         branchSources {
           branchSource {
             source {
-              github {
-                id('demo-api-github')
-                repoOwner('KamiRawzer')
-                repository('demo-api')
-                repositoryUrl('https://github.com/KamiRawzer/demo-api')
-                configuredByUrl(true)
+              // source Git générique : découverte des branches par git ls-remote,
+              // sans appel à l'API GitHub (pas de quota de requêtes anonymes)
+              git {
+                id('demo-api-git')
+                remote('https://github.com/KamiRawzer/demo-api.git')
                 traits {
-                  gitHubBranchDiscovery { strategyId(3) }
-                  gitHubPullRequestDiscovery { strategyId(1) }
+                  gitBranchDiscovery()
                 }
               }
             }
