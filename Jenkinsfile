@@ -28,7 +28,7 @@ pipeline {
             }
         }
 
-        stage('Install & Lint') {
+        stage('Install') {
             agent {
                 docker {
                     image 'node:22-alpine'
@@ -37,28 +37,43 @@ pipeline {
             }
             steps {
                 sh 'npm ci'
-                sh 'npm run lint'
             }
         }
 
-        stage('Tests') {
-            agent {
-                docker {
-                    image 'node:22-alpine'
-                    reuseNode true
+        // Bonus : lint et tests en parallèle (dépendances déjà installées dans l'espace de travail partagé)
+        stage('Lint & Tests') {
+            parallel {
+                stage('Lint') {
+                    agent {
+                        docker {
+                            image 'node:22-alpine'
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        sh 'npm run lint'
+                    }
                 }
-            }
-            environment {
-                JEST_JUNIT_OUTPUT_DIR  = 'reports'
-                JEST_JUNIT_OUTPUT_NAME = 'junit.xml'
-            }
-            steps {
-                sh 'npx jest --ci --coverage --reporters=default --reporters=jest-junit'
-            }
-            post {
-                always {
-                    // publié même si un test échoue
-                    junit allowEmptyResults: false, testResults: 'reports/junit.xml'
+                stage('Tests') {
+                    agent {
+                        docker {
+                            image 'node:22-alpine'
+                            reuseNode true
+                        }
+                    }
+                    environment {
+                        JEST_JUNIT_OUTPUT_DIR  = 'reports'
+                        JEST_JUNIT_OUTPUT_NAME = 'junit.xml'
+                    }
+                    steps {
+                        sh 'npx jest --ci --coverage --reporters=default --reporters=jest-junit'
+                    }
+                    post {
+                        always {
+                            // publié même si un test échoue
+                            junit allowEmptyResults: false, testResults: 'reports/junit.xml'
+                        }
+                    }
                 }
             }
         }
