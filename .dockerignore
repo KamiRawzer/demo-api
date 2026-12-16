@@ -1,0 +1,20 @@
+# Dépendances locales
+node_modules
+# Journaux npm
+npm-debug.log*
+*.log
+# Historique Git
+.git
+.gitignore
+# Tests, couverture, rapports
+test
+coverage
+reports
+# CI / outils locaux
+Jenkinsfile
+compose.yaml
+.dockerignore
+eslint.config.js
+*.md
+.env*
+.npm
