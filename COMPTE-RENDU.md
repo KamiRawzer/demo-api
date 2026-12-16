@@ -49,7 +49,7 @@ Le socket donne un contrôle total du démon Docker, qui tourne en root : quicon
 |---|---|---|
 | (a) | `a-stage-view-build-main-vert.png` | Stage View de `main`, build #4 vert (tous les stages) |
 | (b) | `b-test-result-junit.png`, `b2-…` | Page « Test Result » JUnit (2/2) |
-| (c) | `c-docker-hub-tags.png` | Tags sur Docker Hub (`latest`, `<build>-<commit>`) via l'API Docker Hub |
+| (c) | `c2`–`c4-docker-hub-web-*.png`, `c-docker-hub-tags.png` | Page Docker Hub : tag `latest` et tags `<build>-<commit>` (8-2bda597, 7-2f3b0a8, 6-2dd60fb, 4-3eb42a1) ; même liste via l'API Docker Hub |
 | (d) | `d-curl-recette-3001.png`, `d2-…` | `curl http://localhost:3001/api/hello` sur la recette (version = tag) |
 | (e) | `e-historique-rouge-puis-vert.png`, `e1`–`e4` | Historique #5 rouge puis #6 vert ; rapport JUnit publié malgré l'échec |
 | (f) | `f-build-feature-xyz-stages-ignores.png`, `f2`–`f4` | Build `feature/xyz` sans Push/Déploiement ; pull request #1 |
