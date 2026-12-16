@@ -18,3 +18,5 @@ eslint.config.js
 *.md
 .env*
 .npm
+.devcontainer
+jenkins

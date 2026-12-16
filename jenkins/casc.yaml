@@ -1,0 +1,44 @@
+jenkins:
+  systemMessage: "Projet fil rouge CI/CD"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${JENKINS_ADMIN_PASSWORD}
+  authorizationStrategy: loggedInUsersCanDoAnything
+unclassified:
+  location:
+    url: http://localhost:8080/
+jobs:
+  - script: |
+      multibranchPipelineJob('demo-api') {
+        displayName('demo-api')
+        branchSources {
+          branchSource {
+            source {
+              github {
+                id('demo-api-github')
+                repoOwner('KamiRawzer')
+                repository('demo-api')
+                repositoryUrl('https://github.com/KamiRawzer/demo-api')
+                configuredByUrl(true)
+                traits {
+                  gitHubBranchDiscovery { strategyId(3) }
+                  gitHubPullRequestDiscovery { strategyId(1) }
+                }
+              }
+            }
+          }
+        }
+        factory {
+          workflowBranchProjectFactory { scriptPath('Jenkinsfile') }
+        }
+        triggers {
+          periodicFolderTrigger { interval('5m') }
+        }
+        orphanedItemStrategy {
+          discardOldItems { numToKeep(10) }
+        }
+      }
