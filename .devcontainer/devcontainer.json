@@ -1,0 +1,12 @@
+{
+  "name": "Projet fil rouge CI/CD - Jenkins",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8080, 3001],
+  "portsAttributes": {
+    "8080": { "label": "Jenkins" },
+    "3001": { "label": "demo-api (recette)" }
+  }
+}
