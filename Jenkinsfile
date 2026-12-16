@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         REGISTRY   = 'docker.io'
-        IMAGE_NAME = 'DOCKERHUB_USER/demo-api'   // dépôt Docker Hub
+        IMAGE_NAME = 'kamirawzer/demo-api'   // dépôt Docker Hub
         // IMAGE_TAG = <numéro de build>-<7 premiers caractères du commit>, calculé au stage Checkout
         npm_config_cache = "${WORKSPACE}/.npm"   // cache npm accessible à l'utilisateur jenkins dans le conteneur
     }
